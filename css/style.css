@@ -7,7 +7,7 @@
    1. Design Tokens & CSS Variables
    -------------------------------------------------------------------------- */
 :root {
-  /* ── Novara Colour System ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Novara Colour System Ã¢â€â‚¬Ã¢â€â‚¬ */
   /* Core */
   --violet:        #4B1F78;   /* Primary: headings, logo, large blocks */
   --crimson:       #D1213B;   /* Accent: buttons, links, logo dots */
@@ -28,11 +28,11 @@
   --crimson-dark:     #941B37;  /* for small text on light bg */
   --crimson-darkest:  #5F1633;
 
-  /* ── Novara Typography System ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Novara Typography System Ã¢â€â‚¬Ã¢â€â‚¬ */
   --font-heading: 'Epilogue', system-ui, -apple-system, sans-serif;
   --font-body:    'Instrument Sans', system-ui, -apple-system, sans-serif;
 
-  /* ── Light Theme (Default) ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Light Theme (Default) Ã¢â€â‚¬Ã¢â€â‚¬ */
   --bg:           var(--blush);
   --surface:      #FFFFFF;
   --card-bg:      var(--violet-lightest);
@@ -154,11 +154,23 @@ header {
   top: 0;
   padding-top: env(safe-area-inset-top, 0px);
   z-index: 100;
-  background: rgba(247, 238, 243, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--sand);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  background: transparent;
+  border-bottom: none;
+  transition: background-color 0.3s ease;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 20px);
+  background: linear-gradient(135deg, rgba(75, 31, 120, 0.22) 0%, rgba(75, 31, 120, 0.08) 40%, rgba(247, 238, 243, 0.5) 60%, rgba(209, 33, 59, 0.06) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
 }
 
 header .header-inner {
@@ -180,8 +192,12 @@ header .header-inner {
   white-space: nowrap;
 }
 
+/* Crimson Ã¢â€ â€™ lighter crimson gradient */
 .logo-name {
-  color: var(--crimson);
+  background: linear-gradient(135deg, #D1213B 0%, #E8687A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .logo-sep {
@@ -190,8 +206,12 @@ header .header-inner {
   opacity: 0.75;
 }
 
+/* Violet Ã¢â€ â€™ lighter violet gradient */
 .logo-studio {
-  color: var(--violet);
+  background: linear-gradient(135deg, #4B1F78 0%, #7B4DAA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 @media (max-width: 640px) {
@@ -277,23 +297,29 @@ header .header-inner {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 32px;
 }
 
 .nav-link {
   font-family: var(--font-heading);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
-  color: var(--mute);
+  background: linear-gradient(135deg, #22102F 0%, #4B1F78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   position: relative;
   padding: 6px 0;
-  transition: color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--ink);
+  background: linear-gradient(135deg, #4B1F78 0%, #7B4DAA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .nav-link::after {
@@ -303,7 +329,7 @@ header .header-inner {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--accent);
+  background: linear-gradient(90deg, #4B1F78, #D1213B);
   transition: width 0.25s ease;
 }
 
@@ -424,33 +450,34 @@ header .header-inner {
   padding: 60px 0 16px;
   position: relative;
   overflow: visible;
+  z-index: 1;
 }
 
 /* Full-bleed gradient behind the hero */
 .hero::before {
   content: '';
   position: absolute;
-  top: 0;
+  top: -80px;
   left: 50%;
   transform: translateX(-50%);
   width: 100vw;
-  height: calc(100% + 120px);
+  height: calc(100% + 350px);
   background: linear-gradient(
     135deg,
     rgba(75, 31, 120, 0.28) 0%,
-    rgba(75, 31, 120, 0.10) 35%,
-    #F7EEF3 55%,
-    rgba(209, 33, 59, 0.08) 80%,
+    rgba(75, 31, 120, 0.10) 30%,
+    rgba(247, 238, 243, 0.6) 50%,
+    rgba(209, 33, 59, 0.08) 75%,
     rgba(209, 33, 59, 0.18) 100%
   );
-  /* Smooth fade-out at the bottom edge */
-  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  z-index: -1;
+  /* Smooth gradual fade-out at the bottom edge */
+  -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  z-index: 0;
   pointer-events: none;
 }
 
-/* ── Hero face photo — hidden (centered hero layout) ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Hero face photo Ã¢â‚¬â€ hidden (centered hero layout) Ã¢â€â‚¬Ã¢â€â‚¬ */
 .hero-face {
   display: none !important;
 }
@@ -487,13 +514,15 @@ header .header-inner {
   }
 }
 
-/* .hero-card and old side-by-side layout removed — now using stacked showreel layout */
+/* .hero-card and old side-by-side layout removed Ã¢â‚¬â€ now using stacked showreel layout */
 
 .hero-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-badge {
@@ -533,7 +562,7 @@ header .header-inner {
   letter-spacing: -0.035em;
   margin: 0 0 20px;
   font-weight: 300;
-  /* Violet → Crimson gradient on the light-weight text */
+  /* Violet Ã¢â€ â€™ Crimson gradient on the light-weight text */
   background: linear-gradient(
     135deg,
     #4B1F78 30%,
@@ -935,7 +964,7 @@ h2 {
 .ph.a4, .ph.print { aspect-ratio: 210 / 297; }
 .ph.bcard, .ph.two-one { aspect-ratio: 2 / 1; }
 
-/* Placeholder Color Gradients — Novara palette */
+/* Placeholder Color Gradients Ã¢â‚¬â€ Novara palette */
 .c1 { background: linear-gradient(135deg, #4B1F78, #9C84B5); color: #F7EEF3; }
 .c2 { background: #22102F; color: #F7EEF3; }
 .c3 { background: linear-gradient(160deg, #E9E4EF, #C9BCD6); color: #22102F; }
@@ -992,7 +1021,7 @@ h2 {
   max-width: 60ch;
 }
 
-/* ── Infinite 16:9 case scroll ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Infinite 16:9 case scroll Ã¢â€â‚¬Ã¢â€â‚¬ */
 .case-scroll-wrapper {
   position: relative;
   width: 100%;
@@ -1055,9 +1084,9 @@ h2 {
   z-index: 2;
 }
 
-/* ── Click / Tap nav zones ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Click / Tap nav zones Ã¢â€â‚¬Ã¢â€â‚¬ */
 
-/* Scroll pill — always visible bottom-right corner */
+/* Scroll pill Ã¢â‚¬â€ always visible bottom-right corner */
 .case-scroll-pill {
   position: absolute;
   bottom: 12px;
@@ -1086,7 +1115,7 @@ h2 {
   flex-shrink: 0;
 }
 
-/* Dot indicators — right edge, always visible */
+/* Dot indicators Ã¢â‚¬â€ right edge, always visible */
 .case-dots {
   position: absolute;
   right: 10px;
@@ -1113,7 +1142,7 @@ h2 {
   transform: scale(1.35);
 }
 
-/* ── Single tall-image brand sheet (drag to scroll down through the artwork) ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Single tall-image brand sheet (drag to scroll down through the artwork) Ã¢â€â‚¬Ã¢â€â‚¬ */
 /* .brand-sheet-wrapper inherits aspect-ratio: 16/9 from .case-scroll-wrapper */
 
 .brand-sheet-scroll {
@@ -1133,7 +1162,7 @@ h2 {
 .brand-sheet-scroll::-webkit-scrollbar { display: none; }
 
 .brand-sheet-item {
-  /* Auto height — image renders at its natural aspect ratio, stacks under any sibling items */
+  /* Auto height Ã¢â‚¬â€ image renders at its natural aspect ratio, stacks under any sibling items */
   flex: 0 0 auto;
   width: 100%;
   position: relative;
@@ -1142,7 +1171,7 @@ h2 {
 
 .brand-sheet-item img {
   width: 100%;
-  height: auto;          /* natural aspect ratio — full image renders, user scrolls */
+  height: auto;          /* natural aspect ratio Ã¢â‚¬â€ full image renders, user scrolls */
   object-fit: unset;
   display: block;
   pointer-events: none;
@@ -1509,7 +1538,7 @@ h2 {
 }
 
 /* --------------------------------------------------------------------------
-   10b. Social Media Posts — 4 × 16:9 cards, single column, no scroll
+   10b. Social Media Posts Ã¢â‚¬â€ 4 Ãƒâ€” 16:9 cards, single column, no scroll
    -------------------------------------------------------------------------- */
 
 /* Force single-column stacked layout at all breakpoints */
@@ -1530,7 +1559,7 @@ h2 {
   width: 100%;
 }
 
-/* Carousel cards: no cap/bar — img fills entire card */
+/* Carousel cards: no cap/bar Ã¢â‚¬â€ img fills entire card */
 .carousel-card .car-wrapper {
   flex: 1;
 }
@@ -1546,14 +1575,14 @@ h2 {
   user-select: none;
 }
 
-/* ── Social carousel scroll indicators ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Social carousel scroll indicators Ã¢â€â‚¬Ã¢â€â‚¬ */
 .car-wrapper {
   position: relative;  /* ensure absolute children anchor here */
   overflow: hidden;
   width: 100%;
 }
 
-/* Click / Tap pill — bottom-right corner, always visible */
+/* Click / Tap pill Ã¢â‚¬â€ bottom-right corner, always visible */
 .car-scroll-pill {
   position: absolute;
   bottom: 10px;
@@ -1590,7 +1619,7 @@ h2 {
 }
 
 /* --------------------------------------------------------------------------
-   10c. Print Designs — 4:3 Landscape Mockups, 2×2 Grid
+   10c. Print Designs Ã¢â‚¬â€ 4:3 Landscape Mockups, 2Ãƒâ€”2 Grid
    -------------------------------------------------------------------------- */
 
 /* Dedicated responsive grid for print mockups, overrides the global .grid */
@@ -1637,7 +1666,7 @@ h2 {
 }
 
 /* --------------------------------------------------------------------------
-   10d. 2:1 Business Card Mockup (legacy — kept for other uses)
+   10d. 2:1 Business Card Mockup (legacy Ã¢â‚¬â€ kept for other uses)
    -------------------------------------------------------------------------- */
 .card.bcard-card {
   grid-column: span 2;
@@ -2000,18 +2029,18 @@ h2 {
    11b. Journey Viewer (replaces Work Experience)
    -------------------------------------------------------------------------- */
 
-/* Brand tokens (local scope — mirrors the site's root tokens) */
+/* Brand tokens (local scope Ã¢â‚¬â€ mirrors the site's root tokens) */
 .journey-section {
   --jny-blush:  #F7EEF3;
   --jny-ink:    #15131A;
   --jny-red:    #D1213B;
   --jny-purple: #4B1F78;
   padding: 56px 0 48px;
-  /* overflow-x handled by body rule below — do NOT set it here,
+  /* overflow-x handled by body rule below Ã¢â‚¬â€ do NOT set it here,
      or it clips the negative-margin bleed on wide viewports */
 }
 
-/* ── Heading area (inside .wrap) ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Heading area (inside .wrap) Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-heading {
   margin-bottom: 32px;
 }
@@ -2032,7 +2061,7 @@ h2 {
   margin: 0;
 }
 
-/* ── Full-bleed wrapper ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Full-bleed wrapper Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-bleed {
   /* Breaks out of any ancestor max-width container */
   width: 100vw;
@@ -2041,7 +2070,7 @@ h2 {
   /* Dots live below the frame, so bleed acts as the positioning root */
 }
 
-/* ── The clickable frame (button fills the 21:9 box) ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ The clickable frame (button fills the 21:9 box) Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-frame {
   display: block;
   width: 100%;
@@ -2064,10 +2093,10 @@ h2 {
   outline-offset: -6px;
 }
 
-/* ── Panning track ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Panning track Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-track {
   height: 100%;
-  /* Width = SCENE_COUNT × frame width; JS sets --jny-scenes */
+  /* Width = SCENE_COUNT Ãƒâ€” frame width; JS sets --jny-scenes */
   width: calc(var(--jny-scenes, 7) * 100%);
   display: flex;
   align-items: stretch;
@@ -2081,7 +2110,7 @@ h2 {
   }
 }
 
-/* ── Strip image ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Strip image Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-strip-img {
   height: 100%;
   width: auto;           /* preserves the real ratio, fills track height */
@@ -2091,7 +2120,7 @@ h2 {
   flex-shrink: 0;
 }
 
-/* ── Fallback text (shown when image errors) ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Fallback text (shown when image errors) Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-fallback {
   display: none;         /* hidden by default; JS reveals on img error */
   position: absolute;
@@ -2107,7 +2136,7 @@ h2 {
   display: grid;
 }
 
-/* ── Hint pill ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Hint pill Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-hint {
   position: absolute;
   bottom: 20px;
@@ -2131,7 +2160,7 @@ h2 {
   pointer-events: none;
 }
 
-/* ── Arrow buttons ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Arrow buttons Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-arrow {
   position: absolute;
   top: 50%;
@@ -2199,7 +2228,7 @@ h2 {
   display: none !important;
 }
 
-/* ── Pager dots ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Pager dots Ã¢â€â‚¬Ã¢â€â‚¬ */
 .journey-dots {
   display: flex;
   align-items: center;
@@ -2239,7 +2268,7 @@ h2 {
   outline-offset: 3px;
 }
 
-/* ── Screen-reader only utility (standard .sr-only) ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Screen-reader only utility (standard .sr-only) Ã¢â€â‚¬Ã¢â€â‚¬ */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -2382,10 +2411,10 @@ footer .footer-inner {
 }
 
 /* --------------------------------------------------------------------------
-   13a. Showreel — Full-Width Stacked Hero Layout (from Novara v2)
+   13a. Showreel Ã¢â‚¬â€ Full-Width Stacked Hero Layout (from Novara v2)
    -------------------------------------------------------------------------- */
 
-/* Stacked hero text — centered layout */
+/* Stacked hero text Ã¢â‚¬â€ centered layout */
 .hero-content-stacked {
   display: flex;
   flex-direction: column;
@@ -2435,7 +2464,7 @@ footer .footer-inner {
 }
 
 /* --------------------------------------------------------------------------
-   13b. Work Category Sections — Editorial Layout (from Novara v2)
+   13b. Work Category Sections Ã¢â‚¬â€ Editorial Layout (from Novara v2)
    -------------------------------------------------------------------------- */
 
 /* Wrapper for one category block */
@@ -2504,7 +2533,7 @@ footer .footer-inner {
 }
 
 /* --------------------------------------------------------------------------
-   13c. Work Jump-Nav — Replacing old filter chips in the section-head
+   13c. Work Jump-Nav Ã¢â‚¬â€ Replacing old filter chips in the section-head
    -------------------------------------------------------------------------- */
 .work-jump-nav {
   display: flex;
@@ -2631,7 +2660,7 @@ footer .footer-inner {
   transform: scale(0.95);
 }
 
-/* Popup card — positioned cleanly near top right / header */
+/* Popup card Ã¢â‚¬â€ positioned cleanly near top right / header */
 .fact-popup {
   position: fixed;
   top: 76px;
@@ -2737,26 +2766,26 @@ footer .footer-inner {
    MOBILE-ONLY OPTIMISATIONS
    Targets phones (max-width: 767px). Desktop remains untouched.
    Checklist:
-     ✓ Every box big enough to be clearly visible & readable
-     ✓ No unnecessary dead-space between sections
-     ✓ Readability of text
-     ✓ Text size hierarchy matching desktop proportions
+     Ã¢Å“â€œ Every box big enough to be clearly visible & readable
+     Ã¢Å“â€œ No unnecessary dead-space between sections
+     Ã¢Å“â€œ Readability of text
+     Ã¢Å“â€œ Text size hierarchy matching desktop proportions
    ========================================================================== */
 
 @media (max-width: 767px) {
 
-  /* ── Base typography: bump up for phone readability ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Base typography: bump up for phone readability Ã¢â€â‚¬Ã¢â€â‚¬ */
   body {
     font-size: 16px;
     line-height: 1.65;
   }
 
-  /* ── Tighten wrap padding — less wasted side space ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Tighten wrap padding Ã¢â‚¬â€ less wasted side space Ã¢â€â‚¬Ã¢â€â‚¬ */
   .wrap {
     padding: 0 16px;
   }
 
-  /* ── HERO — compact but bold, centered ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ HERO Ã¢â‚¬â€ compact but bold, centered Ã¢â€â‚¬Ã¢â€â‚¬ */
   .hero {
     padding: 40px 0 10px;
   }
@@ -2796,7 +2825,7 @@ footer .footer-inner {
     min-height: 48px;
   }
 
-  /* Showreel — reduce gap above it */
+  /* Showreel Ã¢â‚¬â€ reduce gap above it */
   .showreel-full {
     margin-top: 4px;
   }
@@ -2818,7 +2847,7 @@ footer .footer-inner {
     font-size: 12px;
   }
 
-  /* ── WORK SECTION — reduce top padding, tighten gaps ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ WORK SECTION Ã¢â‚¬â€ reduce top padding, tighten gaps Ã¢â€â‚¬Ã¢â€â‚¬ */
   .work-section {
     padding-top: 36px;
   }
@@ -2828,12 +2857,12 @@ footer .footer-inner {
     gap: 12px;
   }
 
-  /* Section title (h2) — strong hierarchy on mobile */
+  /* Section title (h2) Ã¢â‚¬â€ strong hierarchy on mobile */
   h2 {
     font-size: clamp(28px, 7.5vw, 40px);
   }
 
-  /* Jump nav chips — ensure tappable size */
+  /* Jump nav chips Ã¢â‚¬â€ ensure tappable size */
   .work-jump-nav {
     gap: 8px;
   }
@@ -2844,7 +2873,7 @@ footer .footer-inner {
     min-height: 44px;
   }
 
-  /* ── WORK CATEGORY SECTIONS — tighter spacing ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ WORK CATEGORY SECTIONS Ã¢â‚¬â€ tighter spacing Ã¢â€â‚¬Ã¢â€â‚¬ */
   .work-cat-section {
     padding-top: 32px;
   }
@@ -2864,7 +2893,7 @@ footer .footer-inner {
     margin-bottom: 16px;
   }
 
-  /* ── GRID — tighter gap on mobile ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ GRID Ã¢â‚¬â€ tighter gap on mobile Ã¢â€â‚¬Ã¢â€â‚¬ */
   .grid {
     gap: 14px;
   }
@@ -2873,12 +2902,12 @@ footer .footer-inner {
     gap: 14px;
   }
 
-  /* ── CARDS — ensure minimum readable size ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ CARDS Ã¢â‚¬â€ ensure minimum readable size Ã¢â€â‚¬Ã¢â€â‚¬ */
   .card {
     border-radius: 12px;
   }
 
-  /* Card captions — slightly bigger text */
+  /* Card captions Ã¢â‚¬â€ slightly bigger text */
   .cap {
     padding: 12px 14px;
   }
@@ -2891,7 +2920,7 @@ footer .footer-inner {
     font-size: 13px;
   }
 
-  /* ── BRANDING CASE CARDS ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ BRANDING CASE CARDS Ã¢â€â‚¬Ã¢â€â‚¬ */
   .case {
     padding: 16px 14px;
   }
@@ -2907,13 +2936,13 @@ footer .footer-inner {
     margin-bottom: 14px;
   }
 
-  /* Case scroll viewport — make it tall enough to be useful */
+  /* Case scroll viewport Ã¢â‚¬â€ make it tall enough to be useful */
   .case-scroll-wrapper {
     border-radius: 10px;
     margin-bottom: 10px;
   }
 
-  /* ── VIDEO CARDS — ensure 9:16 reels fill screen width well ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ VIDEO CARDS Ã¢â‚¬â€ ensure 9:16 reels fill screen width well Ã¢â€â‚¬Ã¢â€â‚¬ */
   #work-video .grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -2923,23 +2952,23 @@ footer .footer-inner {
     border-radius: 12px;
   }
 
-  /* Play button — large enough tap target */
+  /* Play button Ã¢â‚¬â€ large enough tap target */
   .play::before {
     width: 48px;
     height: 48px;
   }
 
-  /* ── SOCIAL MEDIA CARDS — readable at full width ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ SOCIAL MEDIA CARDS Ã¢â‚¬â€ readable at full width Ã¢â€â‚¬Ã¢â€â‚¬ */
   .card.social-16-9 {
     border-radius: 12px;
   }
 
-  /* ── PRINT CARDS ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ PRINT CARDS Ã¢â€â‚¬Ã¢â€â‚¬ */
   .print-card {
     border-radius: 12px;
   }
 
-  /* ── ABOUT SECTION — tighten dead-space ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ ABOUT SECTION Ã¢â‚¬â€ tighten dead-space Ã¢â€â‚¬Ã¢â€â‚¬ */
   .about-section {
     padding: 36px 0 14px;
   }
@@ -2974,7 +3003,7 @@ footer .footer-inner {
     line-height: 1.5;
   }
 
-  /* Stats — slightly smaller but still bold */
+  /* Stats Ã¢â‚¬â€ slightly smaller but still bold */
   .experience-stats {
     gap: 24px 40px;
     margin-top: 20px;
@@ -2990,7 +3019,7 @@ footer .footer-inner {
     margin-top: 4px;
   }
 
-  /* ── JOURNEY SECTION — tighten spacing ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ JOURNEY SECTION Ã¢â‚¬â€ tighten spacing Ã¢â€â‚¬Ã¢â€â‚¬ */
   .journey-section {
     padding: 36px 0 32px;
   }
@@ -3004,7 +3033,7 @@ footer .footer-inner {
     margin-bottom: 6px;
   }
 
-  /* Journey dots — larger tap targets */
+  /* Journey dots Ã¢â‚¬â€ larger tap targets */
   .journey-dots {
     padding: 12px 0 0;
     gap: 10px;
@@ -3019,7 +3048,7 @@ footer .footer-inner {
     width: 30px;
   }
 
-  /* ── CONTACT SECTION — tighter, readable ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ CONTACT SECTION Ã¢â‚¬â€ tighter, readable Ã¢â€â‚¬Ã¢â€â‚¬ */
   .contact-section {
     padding: 36px 0 24px;
   }
@@ -3055,7 +3084,7 @@ footer .footer-inner {
     min-height: 48px;
   }
 
-  /* ── FOOTER — compact ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ FOOTER Ã¢â‚¬â€ compact Ã¢â€â‚¬Ã¢â€â‚¬ */
   footer {
     margin-top: 32px;
     padding: 20px 0 max(28px, env(safe-area-inset-bottom, 0px));
@@ -3070,7 +3099,7 @@ footer .footer-inner {
     font-size: 14px;
   }
 
-  /* ── Work experience card (if visible) ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Work experience card (if visible) Ã¢â€â‚¬Ã¢â€â‚¬ */
   .experience-card {
     margin-top: 32px;
     padding: 22px 16px;
@@ -3097,14 +3126,14 @@ footer .footer-inner {
     align-items: center;
   }
 
-  /* ── Filter chips — proper tap target ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Filter chips Ã¢â‚¬â€ proper tap target Ã¢â€â‚¬Ã¢â€â‚¬ */
   .chip {
     padding: 10px 18px;
     font-size: 14px;
     min-height: 44px;
   }
 
-  /* ── Fun-fact popup — full width, readable ── */
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Fun-fact popup Ã¢â‚¬â€ full width, readable Ã¢â€â‚¬Ã¢â€â‚¬ */
   .fact-text {
     font-size: 14.5px;
     line-height: 1.65;
@@ -3112,7 +3141,7 @@ footer .footer-inner {
   }
 }
 
-/* ── Extra-small phones (≤ 380px) — prevent overflow, keep readable ── */
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Extra-small phones (Ã¢â€°Â¤ 380px) Ã¢â‚¬â€ prevent overflow, keep readable Ã¢â€â‚¬Ã¢â€â‚¬ */
 @media (max-width: 380px) {
 
   .wrap {
