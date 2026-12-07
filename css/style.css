@@ -565,14 +565,20 @@ header .header-inner {
   color: var(--violet);
 }
 
-.hero-title .highlight-red {
-  font-family: var(--font-body);
-  font-weight: 700;
-  -webkit-text-stroke: 0.026em #4B1F78;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.hero-bold-outline {
   display: inline-block;
-  letter-spacing: -0.02em;
+  height: 0.85em;
+  width: auto;
+  vertical-align: -0.04em;
+  overflow: visible;
+  margin-right: 0.02em;
+}
+
+.hero-bold-outline path {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.7;
+  stroke-linejoin: round;
 }
 
 .hero-title-gradient {
@@ -2905,16 +2911,6 @@ footer .footer-inner {
     letter-spacing: -0.03em;
   }
 
-  .hero-title .highlight-red {
-    font-family: var(--font-body);
-    font-weight: 700;
-    -webkit-text-stroke: 0.026em #4B1F78;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    display: inline-block;
-    letter-spacing: -0.02em;
-  }
-
   .hero-desc {
     font-size: 15.5px;
     line-height: 1.55;
@@ -3331,7 +3327,7 @@ footer .footer-inner {
   }
 
   .hero-title {
-    font-size: clamp(28px, 8.5vw, 36px);
+    font-size: clamp(36px, 10.8vw, 42px);
   }
 
   .hero-desc {
